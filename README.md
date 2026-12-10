@@ -1,4 +1,4 @@
-# MedicBot: MedicalAssistant
+# MedicBot: Medical Reference Assistant
 
 MedicBot answers general health questions using **Retrieval-Augmented Generation (RAG)** over [MedlinePlus](https://medlineplus.gov), the consumer health library of the U.S. National Library of Medicine. It finds the relevant health topics first, then asks an LLM to write an answer from that text only, and it shows which topics it used.
 
