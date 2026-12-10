@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedicBot: medical reference assistant</title>
+<meta name="description" content="Ask about a condition, symptom or treatment. Answers come from MedlinePlus and list the topics they used.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- Side rail (becomes a top bar on phones) -->
+  <aside class="rail">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="currentColor"/>
+        <path d="M5 21h8l3-7 5 14 3.5-9H35" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <h1>MedicBot</h1>
+        <p class="tagline">Answers from MedlinePlus</p>
+      </div>
+    </div>
+
+    <button class="btn-outline" id="new-chat" type="button">New chat</button>
+
+    <div class="rail-about">
+      <p>Built on about 1,000 health topics from the U.S. National Library of Medicine. Every answer lists the topics it used.</p>
+    </div>
+
+    <div class="rail-foot">
+      <p class="rail-note">MedicBot gives general information and cannot diagnose. In an emergency, call your local emergency number.</p>
+      <div class="status" id="status" role="status">
+        <span class="dot"></span><span id="status-text">Checking</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Chat column -->
+  <main class="main">
+
+    <div class="pulse" id="pulse" aria-hidden="true"></div>
+
+    <div class="scroll" id="chat">
+      <div class="thread" id="thread" role="log" aria-live="polite" aria-label="Conversation">
+
+        <section class="hero" id="hero">
+          <h2>Ask about a condition, symptom or treatment.</h2>
+          <p>Answers are written from MedlinePlus, the health library of the U.S. National Institutes of Health. If the library doesn't cover your question, MedicBot says so.</p>
+
+          <div class="prompts" role="list">
+            <button class="prompt" type="button" role="listitem">What causes migraines?</button>
+            <button class="prompt" type="button" role="listitem">Explain type 2 diabetes</button>
+            <button class="prompt" type="button" role="listitem">Symptoms of dehydration</button>
+            <button class="prompt" type="button" role="listitem">How is high blood pressure treated?</button>
+            <button class="prompt" type="button" role="listitem">What does an A1C test measure?</button>
+            <button class="prompt" type="button" role="listitem">Why am I always tired?</button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <div class="box">
+        <textarea id="msg-input" rows="1" maxlength="1000" placeholder="Ask a health question" aria-label="Your question"></textarea>
+        <button class="send" id="send-btn" type="submit" aria-label="Send question">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <p class="fineprint">Information from MedlinePlus.gov, National Library of Medicine. For education only, not a substitute for professional medical advice.</p>
+    </form>
+
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
