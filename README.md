@@ -4,7 +4,7 @@ MedicBot answers general health questions using **Retrieval-Augmented Generation
 
 > **Disclaimer:** MedicBot is an educational project. It gives general information, cannot diagnose, and is not a substitute for professional medical advice. In an emergency, contact your local emergency number.
 
-**Live demo:** _add your link here_
+**Live demo:** (https://medibot-v3yt.onrender.com)
 
 ---
 
