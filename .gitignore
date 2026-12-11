@@ -3,4 +3,3 @@ venv/
 Data/
 model_cache/
 __pycache__/
-qdrant_data/
